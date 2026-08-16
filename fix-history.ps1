@@ -11,7 +11,7 @@
 $env:FILTER_BRANCH_SQUELCH_WARNING = "1"
 
 git filter-branch -f `
-  --env-filter '. ./envfilter.sh' `
+  --env-filter '. /c/Users/Deepali/Downloads/react-a11y-ui-kit/react-a11y-ui-kit/envfilter.sh' `
   --index-filter 'git rm --cached --ignore-unmatch rewrite-history.ps1 rewrite-history.sh' `
   -- --all
 
