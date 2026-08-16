@@ -3,11 +3,15 @@
 # Rewrites every commit's author/committer to Deepali Srivastava, and strips
 # rewrite-history.ps1 / rewrite-history.sh out of ALL history (not just a
 # later commit) so they never existed in the repo's timeline.
+#
+# (Env values live in envfilter.sh instead of an inline string, because
+# PowerShell mangles quoted native-command arguments that mix double quotes
+# and semicolons.)
 
 $env:FILTER_BRANCH_SQUELCH_WARNING = "1"
 
 git filter-branch -f `
-  --env-filter 'export GIT_AUTHOR_NAME="Deepali Srivastava"; export GIT_AUTHOR_EMAIL="deepalisri1003@gmail.com"; export GIT_COMMITTER_NAME="Deepali Srivastava"; export GIT_COMMITTER_EMAIL="deepalisri1003@gmail.com"' `
+  --env-filter '. ./envfilter.sh' `
   --index-filter 'git rm --cached --ignore-unmatch rewrite-history.ps1 rewrite-history.sh' `
   -- --all
 
